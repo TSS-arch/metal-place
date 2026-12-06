@@ -55,6 +55,27 @@ def create_app():
     # Keep only recent chats: purge on startup, then once a day in the background.
     from utils.chat_helpers import purge_old_messages, MESSAGE_RETENTION_DAYS
 
+        # Auto-create the admin account + group on startup (no shell needed on
+    # free hosting). Safe to run every time - only creates if missing.
+    with app.app_context():
+        from werkzeug.security import generate_password_hash
+        from config.db import db
+        from models.user_model import User
+        from utils.chat_helpers import get_group_conversation
+
+        if not User.query.filter_by(role="admin").first():
+            db.session.add(
+                User(
+                    name=env.ADMIN_NAME,
+                    email=env.ADMIN_EMAIL.lower(),
+                    password=generate_password_hash(env.ADMIN_PASSWORD),
+                    role="admin",
+                )
+            )
+            db.session.commit()
+            print(f"Admin auto-created: {env.ADMIN_EMAIL}")
+        get_group_conversation()
+
     with app.app_context():
         try:
             removed = purge_old_messages()
