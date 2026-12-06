@@ -1,0 +1,26 @@
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Env secrets - NEVER push
+.env
+backend/.env
+frontend/.env
+
+# Database (local only)
+backend/DB/*.db
+backend/DB/*.db-shm
+backend/DB/*.db-wal
+
+# Node / build
+frontend/node_modules/
+frontend/dist/
+
+# Uploads (user files)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# misc
+.vscode/
+.DS_Store
