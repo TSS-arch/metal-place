@@ -1,12 +1,13 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { axiosInstance } from "../../../../config/axiosInstance";
 
-// Login -> the server sets httpOnly cookies; we just keep the user in state.
+// Login -> server sets httpOnly cookies; we keep the user in state.
 export const loginUser = createAsyncThunk(
   "auth/login",
   async (credentials, thunkApi) => {
     try {
       const res = await axiosInstance.post("/auth/login", credentials);
+      localStorage.removeItem("loggedOut"); // allow auto-login again
       return res.data.data.user;
     } catch (error) {
       return thunkApi.rejectWithValue(
@@ -16,8 +17,6 @@ export const loginUser = createAsyncThunk(
   }
 );
 
-// Register -> multipart request (for the optional picture). Cookies are set
-// by the server response.
 export const registerUser = createAsyncThunk(
   "auth/register",
   async (formData, thunkApi) => {
@@ -25,6 +24,7 @@ export const registerUser = createAsyncThunk(
       const res = await axiosInstance.post("/auth/register", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
+      localStorage.removeItem("loggedOut");
       return res.data.data.user;
     } catch (error) {
       return thunkApi.rejectWithValue(
@@ -34,28 +34,27 @@ export const registerUser = createAsyncThunk(
   }
 );
 
-// Logout -> tell the server to clear the cookies and invalidate the stored
-// refresh token. State is cleared regardless of the result.
+// Logout -> clear server cookies AND remember that we logged out.
 export const logoutUser = createAsyncThunk("auth/logout", async () => {
   try {
     await axiosInstance.post("/auth/logout");
-  } catch (error) {
-    // Ignore; we clear local state anyway.
+  } catch {
+    // ignore; we clear local state anyway
   }
+  localStorage.setItem("loggedOut", "1");
   return true;
 });
 
-// On page reload, load the current user. The access cookie is sent
-// automatically; if it has expired the axios interceptor silently refreshes
-// it and retries, so a valid session survives a reload.
-export const currentUser = createAsyncThunk(
-  "auth/me",
-  async (_, thunkApi) => {
-    try {
-      const res = await axiosInstance.get("/auth/me");
-      return res.data.data;
-    } catch (error) {
-      return thunkApi.rejectWithValue("Not logged in");
-    }
+// On reload: if we explicitly logged out, do NOT auto-login even if a stale
+// cookie lingers. Otherwise load the current user from the cookie.
+export const currentUser = createAsyncThunk("auth/me", async (_, thunkApi) => {
+  if (localStorage.getItem("loggedOut") === "1") {
+    return thunkApi.rejectWithValue("Logged out");
   }
-);
+  try {
+    const res = await axiosInstance.get("/auth/me");
+    return res.data.data;
+  } catch (error) {
+    return thunkApi.rejectWithValue("Not logged in");
+  }
+});
