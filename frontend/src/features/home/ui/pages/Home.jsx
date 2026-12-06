@@ -25,6 +25,8 @@ import {
   MessageCircle,
   Instagram,
   ExternalLink,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 /* ============================================================
@@ -174,64 +176,211 @@ const REFERENCE_PRODUCTS = [
   },
 ];
 
-const Products = () => (
-  <Section id="products" eyebrow="Our Offerings" title="Products & Services">
-    {/* flagship instrument */}
-    <div className="rounded-3xl bg-navy text-white overflow-hidden shadow-card grid lg:grid-cols-2">
-      <div className="p-8 lg:p-10">
-        <span className="inline-flex items-center gap-2 rounded-full bg-gold/15 text-gold-light px-3 py-1 text-xs font-medium">
-          <Zap size={13} /> Flagship Instrument
-        </span>
-        <h3 className="mt-4 text-2xl sm:text-3xl font-semibold">
-          SilverTitraX <span className="text-gold">150</span>
-        </h3>
-        <p className="text-slate-300 mt-1">Potentiometric Auto Titrator — for accurate &amp; reliable silver testing</p>
-        <p className="mt-4 text-slate-300 text-sm leading-relaxed max-w-md">
-          Accurate determination of silver content (fineness), complying with
-          applicable BIS / IS methods (e.g. IS 2112, IS 1417 references). Ideal
-          for hallmarking, refinery and quality-control laboratories.
-        </p>
+// Gold Standard Reference Material — available karat grades and their fineness.
+const SRM_GRADES = ["9K", "14K", "18K", "20K", "22K", "23K", "24K"];
+const SRM_FINENESS = [
+  ["9K", "375.0"],
+  ["14K", "585.0"],
+  ["18K", "750.0"],
+  ["20K", "833.0"],
+  ["22K", "916.0"],
+  ["23K", "958.3"],
+  ["24K", "999.9"],
+];
 
-        <ul className="mt-6 space-y-2.5">
-          {PRODUCT_FEATURES.map((f) => (
-            <li key={f.text} className="flex items-center gap-3 text-sm text-slate-200">
-              <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-gold">
-                {f.icon}
-              </span>
-              {f.text}
-            </li>
-          ))}
-        </ul>
+const SRM_FEATURES = [
+  { icon: <BadgeCheck size={18} />, text: "Certified Fineness with Stated Uncertainty" },
+  { icon: <Target size={18} />, text: "Traceable to National / International Standards" },
+  { icon: <ShieldCheck size={18} />, text: "For Calibration, Verification & Validation" },
+  { icon: <ClipboardCheck size={18} />, text: "Ideal for Hallmarking Centres & Refineries" },
+  { icon: <Beaker size={18} />, text: "Homogeneous & Stable Gold Standards" },
+];
 
-        <a
-          href="#contact"
-          className="mt-8 group inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-gold hover:bg-gold-dark text-navy-deep text-sm font-semibold transition-colors"
-        >
-          Request a Quote
-          <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-        </a>
+/* The two flagship offerings, shown one at a time with left/right arrows. */
+const SilverTitraXSlide = () => (
+  <div className="grid lg:grid-cols-2">
+    <div className="p-8 lg:p-10">
+      <span className="inline-flex items-center gap-2 rounded-full bg-gold/15 text-gold-light px-3 py-1 text-xs font-medium">
+        <Zap size={13} /> Flagship Instrument
+      </span>
+      <h3 className="mt-4 text-2xl sm:text-3xl font-semibold">
+        SilverTitraX <span className="text-gold">150</span>
+      </h3>
+      <p className="text-slate-300 mt-1">Potentiometric Auto Titrator — for accurate &amp; reliable silver testing</p>
+      <p className="mt-4 text-slate-300 text-sm leading-relaxed max-w-md">
+        Accurate determination of silver content (fineness), complying with
+        applicable BIS / IS methods (e.g. IS 2113, IS 1417 references). Ideal
+        for hallmarking, refinery and quality-control laboratories.
+      </p>
+
+      <ul className="mt-6 space-y-2.5">
+        {PRODUCT_FEATURES.map((f) => (
+          <li key={f.text} className="flex items-center gap-3 text-sm text-slate-200">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-gold">
+              {f.icon}
+            </span>
+            {f.text}
+          </li>
+        ))}
+      </ul>
+
+      <a
+        href="#contact"
+        className="mt-8 group inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-gold hover:bg-gold-dark text-navy-deep text-sm font-semibold transition-colors"
+      >
+        Request a Quote
+        <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+      </a>
+    </div>
+
+    <div className="bg-navy-dark/60 p-8 lg:p-10 border-t lg:border-t-0 lg:border-l border-white/10">
+      <BrandImage
+        src="/images/silvertitrax.jpg"
+        alt="SilverTitraX 150 Potentiometric Auto Titrator"
+        className="aspect-[4/3] w-full rounded-xl ring-1 ring-white/10 mb-6"
+        label="silvertitrax.jpg"
+      />
+      <h4 className="text-sm font-semibold text-gold-light flex items-center gap-2">
+        <Gauge size={15} /> Key Specifications
+      </h4>
+      <dl className="mt-3 divide-y divide-white/10 text-sm">
+        {PRODUCT_SPECS.map(([k, v]) => (
+          <div key={k} className="flex justify-between gap-4 py-2">
+            <dt className="text-slate-400">{k}</dt>
+            <dd className="text-slate-100 font-medium text-right">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+);
+
+const SRMSlide = () => (
+  <div className="grid lg:grid-cols-2">
+    <div className="p-8 lg:p-10">
+      <span className="inline-flex items-center gap-2 rounded-full bg-gold/15 text-gold-light px-3 py-1 text-xs font-medium">
+        <TestTube2 size={13} /> Reference Material
+      </span>
+      <h3 className="mt-4 text-2xl sm:text-3xl font-semibold">
+        Standard Reference Material <span className="text-gold">(SRM)</span>
+      </h3>
+      <p className="text-slate-300 mt-1">Certified gold reference standards — for calibration, verification &amp; QC</p>
+      <p className="mt-4 text-slate-300 text-sm leading-relaxed max-w-md">
+        Well-characterised, homogeneous gold Standard Reference Materials with
+        certified fineness and stated measurement uncertainty — traceable to
+        national / international standards. Used for instrument calibration,
+        method verification / validation and routine quality control.
+      </p>
+
+      {/* available karat grades (bold) */}
+      <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-gold-light">
+        Available Grades
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {SRM_GRADES.map((g) => (
+          <span
+            key={g}
+            className="inline-flex items-center justify-center rounded-lg bg-white/10 px-3 py-1.5 text-sm font-bold text-white ring-1 ring-gold/30"
+          >
+            {g}
+          </span>
+        ))}
       </div>
 
-      <div className="bg-navy-dark/60 p-8 lg:p-10 border-t lg:border-t-0 lg:border-l border-white/10">
-        <BrandImage
-          src="/images/silvertitrax.jpg"
-          alt="SilverTitraX 150 Potentiometric Auto Titrator"
-          className="aspect-[4/3] w-full rounded-xl ring-1 ring-white/10 mb-6"
-          label="silvertitrax.jpg"
-        />
-        <h4 className="text-sm font-semibold text-gold-light flex items-center gap-2">
-          <Gauge size={15} /> Key Specifications
-        </h4>
-        <dl className="mt-3 divide-y divide-white/10 text-sm">
-          {PRODUCT_SPECS.map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-4 py-2">
-              <dt className="text-slate-400">{k}</dt>
-              <dd className="text-slate-100 font-medium text-right">{v}</dd>
-            </div>
-          ))}
-        </dl>
+      <ul className="mt-6 space-y-2.5">
+        {SRM_FEATURES.map((f) => (
+          <li key={f.text} className="flex items-center gap-3 text-sm text-slate-200">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-gold">
+              {f.icon}
+            </span>
+            {f.text}
+          </li>
+        ))}
+      </ul>
+
+      <a
+        href="#contact"
+        className="mt-8 group inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-gold hover:bg-gold-dark text-navy-deep text-sm font-semibold transition-colors"
+      >
+        Request a Quote
+        <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+      </a>
+    </div>
+
+    <div className="bg-navy-dark/60 p-8 lg:p-10 border-t lg:border-t-0 lg:border-l border-white/10">
+      <BrandImage
+        src="/images/srm-gold.jpg"
+        alt="Gold Standard Reference Material (SRM)"
+        className="aspect-[4/3] w-full rounded-xl ring-1 ring-white/10 mb-6"
+        label="srm-gold.jpg"
+      />
+      <h4 className="text-sm font-semibold text-gold-light flex items-center gap-2">
+        <Gauge size={15} /> Grade &amp; Fineness
+      </h4>
+      <dl className="mt-3 divide-y divide-white/10 text-sm">
+        {SRM_FINENESS.map(([k, v]) => (
+          <div key={k} className="flex justify-between gap-4 py-2">
+            <dt className="text-slate-400 font-semibold">{k} Gold</dt>
+            <dd className="text-slate-100 font-medium text-right">{v} ‰ (parts per thousand)</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+);
+
+const FLAGSHIP_SLIDES = [
+  { key: "silvertitrax", render: <SilverTitraXSlide /> },
+  { key: "srm", render: <SRMSlide /> },
+];
+
+const FlagshipSlider = () => {
+  const [index, setIndex] = useState(0);
+  const count = FLAGSHIP_SLIDES.length;
+  const prev = () => setIndex((i) => (i - 1 + count) % count);
+  const next = () => setIndex((i) => (i + 1) % count);
+
+  return (
+    <div className="relative rounded-3xl bg-navy text-white overflow-hidden shadow-card">
+      {FLAGSHIP_SLIDES[index].render}
+
+      {/* left / right navigation arrows */}
+      <button
+        onClick={prev}
+        aria-label="Previous product"
+        className="absolute left-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-gold hover:text-navy-deep text-white backdrop-blur transition-colors"
+      >
+        <ChevronLeft size={20} />
+      </button>
+      <button
+        onClick={next}
+        aria-label="Next product"
+        className="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-gold hover:text-navy-deep text-white backdrop-blur transition-colors"
+      >
+        <ChevronRight size={20} />
+      </button>
+
+      {/* dots */}
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex gap-2">
+        {FLAGSHIP_SLIDES.map((s, i) => (
+          <button
+            key={s.key}
+            onClick={() => setIndex(i)}
+            aria-label={`Show product ${i + 1}`}
+            className={`h-2 rounded-full transition-all ${
+              i === index ? "w-6 bg-gold" : "w-2 bg-white/40 hover:bg-white/70"
+            }`}
+          />
+        ))}
       </div>
     </div>
+  );
+};
+
+const Products = () => (
+  <Section id="products" eyebrow="Our Offerings" title="Products & Services">
+    {/* flagship offerings slider (SilverTitraX 150 + SRM) */}
+    <FlagshipSlider />
 
     {/* reference materials */}
     <div className="mt-6 grid md:grid-cols-3 gap-5">
