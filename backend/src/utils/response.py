@@ -42,14 +42,19 @@ def with_auth_cookies(data, message, status, access_token, refresh_token):
 
 def clear_auth_cookies(data, message, status):
     resp = make_response(jsonify({"message": message, "data": data}), status)
-    # Delete with the SAME attributes the cookies were set with, otherwise the
-    # browser won't remove a cross-site (SameSite=None; Secure) cookie.
+    # Overwrite each cookie with an expired, empty one using the SAME
+    # attributes it was set with. This reliably removes a cross-site
+    # (SameSite=None; Secure) cookie, which delete_cookie alone may not.
     for name in (ACCESS_COOKIE, REFRESH_COOKIE):
-        resp.delete_cookie(
+        resp.set_cookie(
             name,
-            path="/",
-            domain=env.COOKIE_DOMAIN,
+            "",
+            expires=0,
+            max_age=0,
+            httponly=True,
             secure=env.COOKIE_SECURE,
             samesite=env.COOKIE_SAMESITE,
+            domain=env.COOKIE_DOMAIN,
+            path="/",
         )
     return resp
