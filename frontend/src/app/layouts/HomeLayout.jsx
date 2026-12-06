@@ -9,11 +9,13 @@ import { useUnread } from "../../features/chat/hooks/useUnread";
 import UnreadBadge from "../../features/chat/ui/components/UnreadBadge";
 
 // Section links for the one-page marketing site (shown only on /home).
+// `route: true` items navigate to a separate page instead of scrolling.
 const NAV_LINKS = [
   { label: "Products", href: "#products" },
   { label: "Services", href: "#services" },
   { label: "Why Us", href: "#why" },
   { label: "Standards", href: "#standards" },
+  { label: "Training Calendar", to: "/home/training-calendar" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -65,15 +67,25 @@ const HomeLayout = () => {
           {/* section links (home only) */}
           {onHome && (
             <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
-              {NAV_LINKS.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  className="hover:text-navy transition-colors"
-                >
-                  {l.label}
-                </a>
-              ))}
+              {NAV_LINKS.map((l) =>
+                l.to ? (
+                  <button
+                    key={l.to}
+                    onClick={() => navigate(l.to)}
+                    className="hover:text-navy transition-colors"
+                  >
+                    {l.label}
+                  </button>
+                ) : (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    className="hover:text-navy transition-colors"
+                  >
+                    {l.label}
+                  </a>
+                )
+              )}
             </nav>
           )}
 

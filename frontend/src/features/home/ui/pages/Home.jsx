@@ -24,6 +24,7 @@ import {
   Mail,
   MessageCircle,
   Instagram,
+  ExternalLink,
 } from "lucide-react";
 
 /* ============================================================
@@ -64,19 +65,29 @@ const Hero = ({ navigate }) => (
     <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_85%_-10%,rgba(217,165,40,0.22),transparent_60%),radial-gradient(55%_60%_at_-5%_110%,rgba(18,58,115,0.95),transparent_60%)]" />
     <div className="relative max-w-6xl mx-auto px-4 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
       <div>
-        <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/5 px-3 py-1 text-xs font-medium text-gold-light">
-          <BadgeCheck size={14} />
-          NABL Accredited · ISO/IEC 17025:2017 · NABLT0926WB19374
-        </span>
+        <div className="flex flex-col items-start gap-2">
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/5 px-3 py-1 text-xs font-medium text-gold-light">
+            <BadgeCheck size={14} />
+            NABL Accredited · ISO/IEC 17025:2017 · NABLT0926WB19374
+          </span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/5 px-3 py-1 text-xs font-medium text-gold-light">
+            <BadgeCheck size={14} />
+            NABL Accredited · ISO/IEC 17043:2023 · NABLP1126WB01147
+          </span>
+        </div>
 
-        <h1 className="mt-5 text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.08] text-white">
+        <p className="mt-5 text-sm font-semibold uppercase tracking-wider text-gold">
+          Metaloitte Labs Private Limited
+        </p>
+        <h1 className="mt-2 text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.08] text-white">
           Precision in Every Test for{" "}
           <span className="text-gold">Precious Metals</span>
         </h1>
         <p className="mt-5 max-w-xl text-slate-300 text-base sm:text-lg leading-relaxed">
-          A NABL-accredited testing &amp; reference material laboratory for gold
-          and silver — a trusted partner for Hallmarking Centres and Refineries
-          across India. Reliable, traceable and impartial results, every time.
+          A NABL-accredited testing laboratory &amp; Proficiency Testing Provider
+          (PTP) for gold and silver — a trusted partner for Hallmarking Centres
+          and Refineries across India. Reliable, traceable and impartial results,
+          every time.
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row gap-3">
@@ -164,7 +175,7 @@ const REFERENCE_PRODUCTS = [
 ];
 
 const Products = () => (
-  <Section id="products" eyebrow="Our Products" title="Instruments & Reference Materials">
+  <Section id="products" eyebrow="Our Offerings" title="Products & Services">
     {/* flagship instrument */}
     <div className="rounded-3xl bg-navy text-white overflow-hidden shadow-card grid lg:grid-cols-2">
       <div className="p-8 lg:p-10">
@@ -320,10 +331,11 @@ const WhyUs = () => (
 /* ------------------------ STANDARDS ------------------------ */
 const STANDARDS = [
   ["IS 1418", "Gold – Fire Assay (Cupellation Method)"],
-  ["IS 2112", "Silver – Chemical Method"],
+  ["IS 2113", "Silver – Gravimetric Method"],
   ["IS 15820", "Assaying & Hallmarking of Yellow Gold Jewellery / Artifacts"],
   ["BIS Guidelines", "For AHC & Refineries"],
   ["ISO/IEC 17025", "General Requirements for Testing Laboratories"],
+  ["ISO/IEC 17043", "Accredited (Proficiency Testing Provider)"],
 ];
 
 const Standards = () => (
@@ -340,6 +352,34 @@ const Standards = () => (
           <span className="text-sm text-slate-600">{desc}</span>
         </div>
       ))}
+    </div>
+
+    {/* Accreditation certificate / licence */}
+    <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 rounded-2xl bg-navy text-white px-6 py-6 shadow-card">
+      <div className="flex items-start gap-4">
+        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-gold shrink-0">
+          <FileCheck2 size={24} />
+        </span>
+        <div>
+          <h3 className="text-base font-semibold">
+            ISO/IEC 17043:2023 Accreditation Certificate
+          </h3>
+          <p className="mt-1 text-sm text-slate-300">
+            Proficiency Testing Provider &nbsp;·&nbsp; Licence No.{" "}
+            <span className="font-medium text-gold-light">NABLP1126WB01147</span>
+          </p>
+        </div>
+      </div>
+      <a
+        href="/certificates/NABLP1126WB01147.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-gold hover:bg-gold-dark text-navy-deep text-sm font-semibold transition-colors shrink-0"
+      >
+        <FileCheck2 size={16} />
+        View Certificate
+        <ExternalLink size={15} className="transition-transform group-hover:translate-x-0.5" />
+      </a>
     </div>
   </Section>
 );

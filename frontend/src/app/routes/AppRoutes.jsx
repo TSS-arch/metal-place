@@ -12,6 +12,7 @@ import Login from "../../features/auth/ui/pages/Login";
 import Register from "../../features/auth/ui/pages/Register";
 import Home from "../../features/home/ui/pages/Home";
 import Forum from "../../features/home/ui/pages/Forum";
+import TrainingCalendar from "../../features/home/ui/pages/TrainingCalendar";
 import AdminChat from "../../features/chat/ui/pages/AdminChat";
 import GroupChat from "../../features/chat/ui/pages/GroupChat";
 import AdminInbox from "../../features/admin/ui/pages/AdminInbox";
@@ -42,6 +43,7 @@ const router = createBrowserRouter([
         element: <HomeLayout />,
         children: [
           { path: "", element: <Home /> },
+          { path: "training-calendar", element: <TrainingCalendar /> },
           { path: "forum", element: <Forum /> },
           { path: "chat/admin", element: <AdminChat /> },
           { path: "group", element: <GroupChat /> },
@@ -67,7 +69,10 @@ const AppRoutes = () => {
     dispatch(currentUser());
 
     // The axios interceptor fires this when a token refresh finally fails.
-    const onForcedLogout = () => dispatch(logout());
+    const onForcedLogout = () => {
+      localStorage.setItem("loggedOut", "1");
+      dispatch(logout());
+    };
     window.addEventListener("auth:logout", onForcedLogout);
     return () => window.removeEventListener("auth:logout", onForcedLogout);
   }, [dispatch]);

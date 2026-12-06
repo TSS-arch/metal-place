@@ -79,9 +79,9 @@ const Forum = () => {
 
           <ForumCard
             icon={<Users size={24} />}
-            title="Group Chat"
-            desc="The Metaloitte Labs group — talk with everyone in one place."
-            cta="Enter group"
+            title="Hallmarking Partners Forum"
+            desc="A moderated discussion forum where Assaying & Hallmarking Centre partners and refineries across India connect and share."
+            cta="Enter forum"
             onClick={() => navigate("/home/group")}
             highlight
             badge={groupUnread}

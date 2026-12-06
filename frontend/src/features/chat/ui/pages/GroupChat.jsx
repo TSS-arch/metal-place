@@ -22,8 +22,8 @@ const GroupChat = () => {
   return (
     <ChatWindow
       conversationId={conv?.id}
-      title={conv?.title || "Metalloitelabs Group"}
-      subtitle="Group chat"
+      title="Hallmarking Partners Forum"
+      subtitle="Discussion forum for AHC partners & refineries"
       isGroup={true}
     />
   );
