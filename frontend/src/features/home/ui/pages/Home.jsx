@@ -274,7 +274,7 @@ const SRMSlide = () => (
 
       {/* available karat grades (bold) */}
       <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-gold-light">
-        Available Grades
+        Grades Available
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         {SRM_GRADES.map((g) => (
