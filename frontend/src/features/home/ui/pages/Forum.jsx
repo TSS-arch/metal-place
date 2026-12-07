@@ -79,7 +79,7 @@ const Forum = () => {
 
           <ForumCard
             icon={<Users size={24} />}
-            title="Hallmarking Partners Forum"
+            title="Assaying & Hallmarking Centres Forum"
             desc="A moderated discussion forum where Assaying & Hallmarking Centre partners and refineries across India connect and share."
             cta="Enter forum"
             onClick={() => navigate("/home/group")}

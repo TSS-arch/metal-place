@@ -22,7 +22,7 @@ const GroupChat = () => {
   return (
     <ChatWindow
       conversationId={conv?.id}
-      title="Hallmarking Partners Forum"
+      title="Assaying & Hallmarking Centres Forum"
       subtitle="Discussion forum for AHC partners & refineries"
       isGroup={true}
     />
