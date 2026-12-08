@@ -636,8 +636,12 @@ const Footer = () => (
       >
         <Instagram size={22} />
       </a>
-      <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500">
         © {new Date().getFullYear()} Metaloitte Labs Private Limited. All rights reserved.
+      </p>
+      <p className="text-xs text-slate-600">
+        Design &amp; Development by{" "}
+        <span className="font-medium text-slate-400">Tounch Software Solutions</span>
       </p>
     </div>
   </footer>
