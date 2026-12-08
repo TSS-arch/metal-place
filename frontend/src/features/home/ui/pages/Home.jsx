@@ -78,13 +78,14 @@ const Hero = ({ navigate }) => (
           </span>
         </div>
 
-        <p className="mt-5 text-sm font-semibold uppercase tracking-wider text-gold">
-          Metaloitte Labs Private Limited
-        </p>
-        <h1 className="mt-2 text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold leading-[1.08] text-white">
+                <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.1] text-white">
+          Metaloitte Labs <span className="text-gold">Private Limited</span>
+        </h1>
+        <p className="mt-3 text-base sm:text-lg font-medium text-slate-200">
           Precision in Every Test for{" "}
           <span className="text-gold">Precious Metals</span>
-        </h1>
+        </p>
+
         <p className="mt-5 max-w-xl text-slate-300 text-base sm:text-lg leading-relaxed">
           A NABL-accredited testing laboratory &amp; Proficiency Testing Provider
           (PTP) for gold and silver — a trusted partner for Hallmarking Centres
