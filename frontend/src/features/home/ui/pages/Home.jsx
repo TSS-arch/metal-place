@@ -622,27 +622,32 @@ const ContactCard = ({ icon, title, lines, action }) => (
   </div>
 );
 
-/* --------------------------- FOOTER --------------------------- */
 const Footer = () => (
   <footer className="bg-navy-deep text-slate-400">
-    <div className="max-w-6xl mx-auto px-4 py-10 flex flex-col items-center gap-5 text-center">
-      <BrandLogo />
-      <a
-        href={CONTACT.instagram}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Metaloitte Labs on Instagram"
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-white/5 hover:bg-gold text-white hover:text-navy-deep transition-colors"
-      >
-        <Instagram size={22} />
-      </a>
-            <p className="text-xs text-slate-500">
-        © {new Date().getFullYear()} Metaloitte Labs Private Limited. All rights reserved.
-      </p>
-      <p className="text-xs text-slate-600">
-        Design &amp; Development by{" "}
-        <span className="font-medium text-slate-400">Tounch Software Solutions</span>
-      </p>
+    <div className="max-w-6xl mx-auto px-4 py-10">
+      <div className="flex flex-col items-center gap-5 text-center">
+        <BrandLogo />
+        <a
+          href={CONTACT.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Metaloitte Labs on Instagram"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-white/5 hover:bg-gold text-white hover:text-navy-deep transition-colors"
+        >
+          <Instagram size={22} />
+        </a>
+      </div>
+
+      {/* bottom bar: copyright left, credit right */}
+      <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <p className="text-xs text-slate-500">
+          © {new Date().getFullYear()} Metaloitte Labs Private Limited. All rights reserved.
+        </p>
+        <p className="text-xs text-slate-500">
+          Design &amp; Development by{" "}
+          <span className="font-medium text-slate-300">Tounch Software Solutions</span>
+        </p>
+      </div>
     </div>
   </footer>
 );
