@@ -4,14 +4,14 @@ import axios from "axios";
 // (accessToken / refreshToken) on EVERY request, and store the cookies the
 // server sets in its responses. No token is kept in localStorage anymore.
 export const axiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000/api",
+  baseURL: import.meta.env.VITE_API_URL || "https://metal-place.onrender.com/api",
   withCredentials: true,
 });
 
 // A separate bare client used ONLY to hit /auth/refresh, so the refresh call
 // itself does not get caught by the interceptor below (which would loop).
 const refreshClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000/api",
+  baseURL: import.meta.env.VITE_API_URL || "https://metal-place.onrender.com/api",
   withCredentials: true,
 });
 

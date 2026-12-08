@@ -17,14 +17,15 @@ from sockets.chat_socket import register_socket_handlers
 
 # threading async mode = simplest, no extra packages needed.
 # Cookies require a specific origin (not "*") when credentials are sent.
-socketio = SocketIO(cors_allowed_origins=[env.FRONTEND_URL], async_mode="threading")
+socketio = SocketIO(cors_allowed_origins=env.FRONTEND_URLS, async_mode="threading")
 
 
 def create_app():
     app = Flask(__name__)
     # Allow the React app to send/receive cookies. With credentials the origin
-    # must be explicit, so we whitelist the frontend URL.
-    CORS(app, supports_credentials=True, origins=[env.FRONTEND_URL])
+    # must be explicit, so we whitelist the frontend URL(s). env.FRONTEND_URLS
+    # includes both the www and non-www variants so either one is accepted.
+    CORS(app, supports_credentials=True, origins=env.FRONTEND_URLS)
 
     # Allow uploads up to 50 MB (for chat videos).
     app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024

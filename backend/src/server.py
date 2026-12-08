@@ -8,7 +8,7 @@ if __name__ == "__main__":
     print(f"Server running on http://localhost:{env.PORT}")
     socketio.run(
         app,
-        host="0.0.0.0",
+        host="https://metal-place.onrender.com",
         port=env.PORT,
         debug=not env.IS_PRODUCTION,
         allow_unsafe_werkzeug=True,

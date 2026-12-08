@@ -7,7 +7,7 @@ let socket = null;
 // server authenticates the socket from the cookie (no token in JS needed).
 export function getSocket() {
   if (!socket) {
-    socket = io(import.meta.env.VITE_SOCKET_URL || "http://localhost:3000", {
+    socket = io(import.meta.env.VITE_SOCKET_URL || "https://metal-place.onrender.com", {
       withCredentials: true,
       autoConnect: true,
     });
