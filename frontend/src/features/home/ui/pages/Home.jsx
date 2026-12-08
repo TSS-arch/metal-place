@@ -625,16 +625,16 @@ const ContactCard = ({ icon, title, lines, action }) => (
 const Footer = () => (
   <footer className="bg-navy-deep text-slate-400">
     <div className="max-w-6xl mx-auto px-4 py-10">
-      <div className="flex flex-col items-center gap-5 text-center">
+      <div className="flex flex-col items-center gap-4 text-center">
         <BrandLogo />
         <a
           href={CONTACT.instagram}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Metaloitte Labs on Instagram"
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-white/5 hover:bg-gold text-white hover:text-navy-deep transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-gold transition-colors"
         >
-          <Instagram size={22} />
+          <Instagram size={18} />
+          <span>Follow us on Instagram</span>
         </a>
       </div>
 
