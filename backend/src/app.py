@@ -1,6 +1,5 @@
 import os
-from flask import Flask, jsonify, send_from_directory
-from flask_cors import CORS
+from flask import Flask, jsonify, send_from_directory, request, make_response
 from flask_socketio import SocketIO
 
 from config.env import env
@@ -15,22 +14,65 @@ from routes.user_routes import user_routes
 from routes.message_routes import message_routes
 from sockets.chat_socket import register_socket_handlers
 
+# ---------------------------------------------------------------------------
+# CORS configuration
+# ---------------------------------------------------------------------------
+# The only origin allowed to call the API with credentials.
+ALLOWED_ORIGINS = {"https://metalloitelabs.com"}
+
 # threading async mode = simplest, no extra packages needed.
 # Cookies require a specific origin (not "*") when credentials are sent.
-socketio = SocketIO(cors_allowed_origins=env.FRONTEND_URLS, async_mode="threading")
+socketio = SocketIO(
+    cors_allowed_origins=list(ALLOWED_ORIGINS),
+    async_mode="threading",
+)
+
+
+def _apply_cors(response):
+    """Attach CORS headers when the request Origin is whitelisted."""
+    origin = request.headers.get("Origin")
+
+    if origin and origin.strip() in ALLOWED_ORIGINS:
+        # Defensive sanitization — Werkzeug rejects newlines in header values.
+        safe = origin.strip().replace("\r", "").replace("\n", "")
+        response.headers["Access-Control-Allow-Origin"] = safe
+        response.headers["Access-Control-Allow-Credentials"] = "true"
+        response.headers["Access-Control-Allow-Methods"] = (
+            "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+        )
+        response.headers["Access-Control-Allow-Headers"] = (
+            "Content-Type, Authorization, X-Requested-With"
+        )
+        response.headers["Access-Control-Max-Age"] = "86400"
+        response.headers["Vary"] = "Origin"
+
+    return response
+
+
+def _preflight_response():
+    """Return an empty 204 for OPTIONS; _apply_cors adds the headers."""
+    return make_response("", 204)
 
 
 def create_app():
     app = Flask(__name__)
-    # Allow the React app to send/receive cookies. With credentials the origin
-    # must be explicit, so we whitelist the frontend URL(s). env.FRONTEND_URLS
-    # includes both the www and non-www variants so either one is accepted.
-    CORS(app, supports_credentials=True, origins=env.FRONTEND_URLS)
+
+    # Manual CORS: replaces flask_cors entirely.
+    app.after_request(_apply_cors)
 
     # Allow uploads up to 50 MB (for chat videos).
     app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
 
     init_db(app)
+
+    # Preflight handler — must be registered BEFORE blueprints so it
+    # catches OPTIONS on every path.
+    app.add_url_rule(
+        "/<path:path>", "preflight", _preflight_response, methods=["OPTIONS"]
+    )
+    app.add_url_rule(
+        "/", "preflight_root", _preflight_response, methods=["OPTIONS"]
+    )
 
     @app.get("/")
     def home():
@@ -56,7 +98,7 @@ def create_app():
     # Keep only recent chats: purge on startup, then once a day in the background.
     from utils.chat_helpers import purge_old_messages, MESSAGE_RETENTION_DAYS
 
-        # Auto-create the admin account + group on startup (no shell needed on
+    # Auto-create the admin account + group on startup (no shell needed on
     # free hosting). Safe to run every time - only creates if missing.
     with app.app_context():
         from werkzeug.security import generate_password_hash
@@ -80,7 +122,10 @@ def create_app():
     with app.app_context():
         try:
             removed = purge_old_messages()
-            print(f"Startup cleanup: removed {removed} messages older than {MESSAGE_RETENTION_DAYS} days")
+            print(
+                f"Startup cleanup: removed {removed} messages older than "
+                f"{MESSAGE_RETENTION_DAYS} days"
+            )
         except Exception as e:
             print("Startup cleanup skipped:", e)
 
